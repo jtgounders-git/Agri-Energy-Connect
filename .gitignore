@@ -1,0 +1,27 @@
+﻿# Ignore build outputs
+bin/
+obj/
+
+# User-specific files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# VS Code
+.vscode/
+
+# Visual Studio
+.vs/
+
+# ASP.NET temporary files
+**/Properties/launchSettings.json
+
+# Publish directory
+publish/
+
+# Rider
+.idea/
+
+# Logs
+*.log

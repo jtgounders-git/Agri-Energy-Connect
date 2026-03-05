@@ -1,0 +1,41 @@
+﻿@model IEnumerable<Agri_EnergyConnect.Models.FarmerRoleViewModel>
+
+<h1>Manage Farmers</h1>
+
+<div class="mb-3">
+    <a asp-area="Identity" asp-page="/Account/Register" asp-route-fromEmployee="true" class="btn btn-primary">
+        + Add New Farmer
+    </a>
+</div>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var user in Model)
+        {
+            <tr>
+                <td>@user.Email</td>
+                <td>@(user.IsEmployee ? "Employee" : "Farmer")</td>
+                <td>
+                    @if (!user.IsEmployee)
+                    {
+                        <form asp-action="Promote" method="post">
+                            <input type="hidden" name="id" value="@user.FarmerId" />
+                            <button type="submit" class="btn btn-sm btn-success">Promote to Employee</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <span class="text-muted">Already an Employee</span>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
